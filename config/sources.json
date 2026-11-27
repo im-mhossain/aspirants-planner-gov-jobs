@@ -1,0 +1,11 @@
+{
+  "sources": [
+    {
+      "id": "teletalk_vas_live",
+      "name": "Teletalk VAS - Live Government Jobs",
+      "url": "https://vas.teletalk.com.bd/clientLivejobs.php",
+      "category": "Government",
+      "enabled": true
+    }
+  ]
+}
