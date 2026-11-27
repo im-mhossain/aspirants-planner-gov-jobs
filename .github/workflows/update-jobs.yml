@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch and build job feed
+      - name: Fetch live government jobs
         run: python scripts/update_jobs.py
 
       - name: Commit feed if changed
@@ -39,5 +39,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add data/jobs.json
-          git commit -m "chore: refresh government job feed"
+          git commit -m "chore: refresh live government job feed"
           git push
