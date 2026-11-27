@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Aspirant's Planner: Teletalk (Grade 9-13) + BPSC official government job sources."""
+"""Aspirant's Planner: Curated Grade 9-16 (Teletalk + BPSC + DPE Primary + BDPost + Manual Bank)."""
 
 import hashlib
 import json
 import re
+import ssl
 import sys
 import time
 from datetime import datetime, timezone
@@ -14,17 +15,21 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "jobs.json"
+MANUAL = ROOT / "data" / "manual_jobs.json"
 
 TELETALK_API = "https://alljobs.teletalk.com.bd/api/v1/published-jobs/search"
 BPSC_NOTICES = "https://bpsc.gov.bd/pages/notification-circulars"
 BPSC_NONCADRE = "https://bpsc.gov.bd/pages/static-pages/6ad5e44f3c97e6c4ab675017"
+DPE_NOTICES = "https://dpe.gov.bd/pages/notification-circulars"
+BDPOST_NOTICES = "https://bdpost.gov.bd/pages/notification-circulars"
+BB_PORTAL = "https://erecruitment.bb.org.bd/onlineapp/joblist.php"
 NATIONAL_PORTAL = (
     "https://bangladesh.gov.bd/pages/np-services"
     "?filters=%7B%22service_category%22%3A%2269a5597fc4774958d7c92fdb%22%7D&page=1"
 )
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; AspirantsPlannerJobFeed/1.3)",
+    "User-Agent": "Mozilla/5.0 (compatible; AspirantsPlannerJobFeed/1.5)",
     "Accept": "text/html,application/xhtml+xml,application/json",
 }
 
@@ -45,6 +50,15 @@ EXCLUDE = (
     "নিয়োগের প্রজ্ঞাপন",
     "আবেদনপত্র অনলাইনে পূরণ",
     "এসএমএস এর মাধ্যমে ফি",
+    "লগুদন্ড",
+    "গুরুদন্ড",
+    "বরখাস্ত",
+    "তিরস্কার",
+    "সংযুক্তি",
+    "দরপত্র",
+    "আউটসোর্সিং",
+    "টেন্ডার",
+    "মৌখিক পরীক্ষা",
     "অবসর",
     "ছুটি",
     "ফলাফল",
@@ -53,17 +67,22 @@ EXCLUDE = (
     "পরীক্ষার সময়সূচি",
 )
 
-# Grade 9-13 post classifier (Bangladesh National Pay Scale 2015)
+# Exclude lower-grade / non-target support posts
 LOWER_GRADE_EXCL = re.compile(
-    r"\b(office\s+assistant|office\s+support|steno[- ]?typist|driver|cleaner|"
-    r"guard|bearer|peon|mlss|laskar|mali|cook|cash\s+sarkar|dispatch|"
-    r"data\s+entry|store\s+keeper|ward\s+master)\b|"
-    r"অফিস\s*(সহায়ক|সহায়ক|সহকারী)|সাঁট[- ]?মুদ্রাক্ষরিক|"
-    r"গা[ড়ড়]ি\s*চালক|পরিচ্ছন্নতাকর্মী|নিরাপত্তা\s*প্রহরী|বেয়ারার|বেয়ারার|"
-    r"লস্কর|মালী|মালি|পাচক|ক্যাশ\s*সরকার|ডাটা\s*এন্ট্রি|স্টোর\s*কিপার|ওয়ার্ড\s*মা[স্স্ট]ার",
+    r"\b(office\s+support|driver|cleaner|guard|bearer|peon|mlss|laskar|mali|cook|"
+    r"cash\s+sarkar|dispatch|store\s+keeper|ward\s+master|health\s+assistant|"
+    r"porter|coolie|packer|wireman|counter|checker|compositor|machinist|carpenter|"
+    r"mechanic|technician|inkman|plate\s+maker|proof\s+reader|data\s+entry|"
+    r"office\s+assistant[- ]?cum)\b|"
+    r"অফিস\s*(সহায়ক|সহায়ক)|গা[ড়ড়]ি\s*চালক|পরিচ্ছন্নতাকর্মী|নিরাপত্তা\s*প্রহরী|"
+    r"বেয়ারার|বেয়ারার|লস্কর|মালী|মালি|পাচক|ক্যাশ\s*সরকার|স্টোর\s*কিপার|"
+    r"ওয়ার্ড\s*মা[স্স্ট]ার|স্বাস্থ্য\s*সহকারী|পোর্টার|কুলি|সার্চ\s*পিয়ন|ইনকম্যান|"
+    r"প্যাকার|ওয়্যারম্যান|কাউন্টার|চেকার|কম্পোজিটর|প্লেট\s*মেকার|মেশিনম্যান|মেশিনিস্ট|"
+    r"কার্পেন্টার|মেকানিক|টেকনিশিয়ান|প্রুফ\s*রীডার|ডাটা\s*এন্ট্রি|অফিস\s*সহকারী[- ]?(কাম|ও)",
     re.I,
 )
 
+# Curated Grade 9-16 high-value roles (including Bank, Primary, Postal, Officer, Engineer)
 GRADE_RULES = [
     (
         "৯ম গ্রেড",
@@ -72,7 +91,7 @@ GRADE_RULES = [
             r"surgeon|chemist|librarian|manager|coordinator|registrar|analyst|"
             r"professor|judge)|medical\s+officer|scientific\s+officer|research\s+officer|"
             r"education\s+officer|law\s+officer|planning\s+officer|probation\s+officer|"
-            r"lecturer|executive\s+engineer|senior\s+officer)\b|"
+            r"probationary\s+officer|lecturer|executive\s+engineer|senior\s+officer)\b|"
             r"সহকারী\s*(প্রকৌশলী|পরিচালক|কমিশনার|প্রোগ্রামার|স্থপতি|সার্জন|ব্যবস্থাপক|"
             r"রেজিস্ট্রার|অধ্যাপক)|মেডিকেল\s*অফিসার|বৈজ্ঞানিক\s*কর্মকর্তা|"
             r"গবেষণা\s*কর্মকর্তা|প্রভাষক|সিনিয়র\s*অফিসার",
@@ -84,23 +103,31 @@ GRADE_RULES = [
         re.compile(
             r"\b(sub[- ]?assistant\s+engineer|administrative\s+officer|personal\s+officer|"
             r"accounts\s+officer|security\s+officer|monitoring\s+officer|"
-            r"public\s+relations\s+officer|transport\s+officer|store\s+officer|"
-            r"estate\s+officer|senior\s+staff\s+nurse|staff\s+nurse|sub[- ]?inspector|"
-            r"inspector|statistician|1st\s+class\s+master|deputy\s+marine)\b|"
+            r"public\s+relations\s+officer|transport\s+officer|estate\s+officer|"
+            r"senior\s+staff\s+nurse|staff\s+nurse|sub[- ]?inspector|inspector|"
+            r"statistician|officer\s*\(|1st\s+class\s+master|deputy\s+marine)\b|"
             r"উপ[- ]?সহকারী\s*প্রকৌশলী|প্রশাসনিক\s*কর্মকর্তা|ব্যক্তিগত\s*কর্মকর্তা|"
             r"হিসাব\s*রক্ষণ\s*কর্মকর্তা|হিসাবরক্ষণ\s*কর্মকর্তা|নিরাপত্তা\s*কর্মকর্তা|"
-            r"সিনিয়র\s*স্টাফ\s*নার্স|উপ[- ]?পরিদর্শক|পরিসংখ্যানবিদ|১ম\s*শ্রেণির\s*মাস্টার|উপ[- ]?নৌ",
+            r"সিনিয়র\s*স্টাফ\s*নার্স|উপ[- ]?পরিদর্শক|পরিসংখ্যানবিদ|"
+            r"ইন্সপেক্টর\s*অব\s*পোস্ট|১ম\s*শ্রেণির\s*মাস্টার|উপ[- ]?নৌ",
             re.I,
         ),
     ),
     (
         "১১-১২তম গ্রেড",
         re.compile(
-            r"\b(auditor|junior\s+auditor|medical\s+technologist|technologist|"
-            r"pharmacist|draftsman|field\s+supervisor|supervisor|instructor|"
-            r"accountant|2nd\s+class\s+master)\b|"
-            r"অডিটর|নিরীক্ষক|মেডিকেল\s*টেকনোলজিস্ট|টেকনোলজিস্ট|ফার্মাসিস্ট|"
-            r"ড্রাফটসম্যান|সুপারভাইজার|ইন্সট্রাক্টর|হিসাবরক্ষক|২য়\s*শ্রেণির\s*মাস্টার",
+            r"\b(auditor|junior\s+auditor|medical\s+technologist|pharmacist|"
+            r"instructor|accountant|upazila\s+postmaster|postmaster|2nd\s+class\s+master)\b|"
+            r"অডিটর|নিরীক্ষক|মেডিকেল\s*টেকনোলজিস্ট|ফার্মাসিস্ট|ইন্সট্রাক্টর|হিসাবরক্ষক|"
+            r"উপজেলা\s*পোস্টমাস্টার|সহকারী\s*পরিদর্শক|২য়\s*শ্রেণির\s*মাস্টার",
+            re.I,
+        ),
+    ),
+    (
+        "১৪তম গ্রেড",
+        re.compile(
+            r"\b(steno[- ]?typist|upper\s+division\s+assistant)\b|"
+            r"সাঁট[- ]?মুদ্রাক্ষরিক|উচ্চমান\s*সহকারী",
             re.I,
         ),
     ),
@@ -109,8 +136,16 @@ GRADE_RULES = [
         re.compile(
             r"\b(computer\s+operator|stenographer|personal\s+assistant|"
             r"head\s+assistant|assistant\s+teacher)\b|"
-            r"(?<!কাম[- ])(?<!কাম\s)কম্পিউটার\s*অপারেটর|সাঁটলিপিকার|"
-            r"ব্যক্তিগত\s*সহকা[ররিী]+|প্রধান\s*সহকারী|সহকারী\s*শিক্ষক",
+            r"কম্পিউটার\s*অপারেটর|সাঁটলিপিকার|ব্যক্তিগত\s*সহকা[ররিী]+|"
+            r"প্রধান\s*সহকারী|সহকারী\s*শিক্ষক",
+            re.I,
+        ),
+    ),
+    (
+        "১৪-১৬তম গ্রেড",
+        re.compile(
+            r"\b(postal\s+operator|junior\s+accountant)\b|"
+            r"পোস্টাল\s*অপারেটর|জুনিয়র\s*একাউন্ট্যান্ট",
             re.I,
         ),
     ),
@@ -121,12 +156,21 @@ def clean(s):
     return re.sub(r"\s+", " ", s or "").strip()
 
 
-def fetch(url):
+def fetch(url, allow_insecure_ssl=False):
     req = Request(url, headers=HEADERS)
-    with urlopen(req, timeout=45) as r:
-        raw = r.read()
-        charset = r.headers.get_content_charset() or "utf-8"
-    return raw.decode(charset, "replace")
+    try:
+        with urlopen(req, timeout=45) as r:
+            raw = r.read()
+            charset = r.headers.get_content_charset() or "utf-8"
+            return raw.decode(charset, "replace")
+    except Exception:
+        if not allow_insecure_ssl:
+            raise
+        ctx = ssl._create_unverified_context()
+        with urlopen(req, timeout=45, context=ctx) as r:
+            raw = r.read()
+            charset = r.headers.get_content_charset() or "utf-8"
+            return raw.decode(charset, "replace")
 
 
 def detect_grade(title, title_bn):
@@ -246,7 +290,7 @@ def teletalk_records():
         title_bn = clean(str(x.get("job_title_bn") or ""))
         grade = detect_grade(title, title_bn)
         if not grade:
-            continue  # Keep only Grade 9-13 posts
+            continue
 
         org = clean(str(x.get("org_name") or x.get("org_name_bn") or ""))
         org_id = clean(str(x.get("organization_id") or ""))
@@ -279,8 +323,8 @@ def teletalk_records():
     return result
 
 
-def bpsc_item(title, detail_url, source_url):
-    html = fetch(detail_url)
+def portal_notice_item(prefix, org_bn, category, grade, title, detail_url, source_url, insecure=False):
+    html = fetch(detail_url, allow_insecure_ssl=insecure)
     lp = Links()
     lp.feed(html)
 
@@ -302,29 +346,28 @@ def bpsc_item(title, detail_url, source_url):
 
     uid = hashlib.sha1(detail_url.encode("utf-8")).hexdigest()[:14]
     return {
-        "id": "bpsc-" + uid,
-        "title": title or "BPSC recruitment notice",
+        "id": prefix + "-" + uid,
+        "title": title,
         "title_bn": title,
-        "organization": "বাংলাদেশ সরকারি কর্ম কমিশন (BPSC)",
-        "organization_bn": "বাংলাদেশ সরকারি কর্ম কমিশন (BPSC)",
-        "category": "BPSC",
-        "grade": "৯ম–১২তম গ্রেড",
+        "organization": org_bn,
+        "organization_bn": org_bn,
+        "category": category,
+        "grade": grade,
         "application_start": "",
         "deadline": "",
         "status": "Notice",
         "application_status": "আবেদনের সময়সীমা জানতে মূল বিজ্ঞপ্তি দেখুন",
         "apply_url": pdf or detail_url,
         "details_url": detail_url,
-        "source_name": "BPSC Official Website",
+        "source_name": org_bn,
         "source_url": source_url,
     }
 
 
-def bpsc_records():
+def portal_notice_records(notices_url, prefix, org_bn, category, grade, insecure=False):
     records = []
     seen = set()
-
-    page = fetch(BPSC_NOTICES)
+    page = fetch(notices_url, allow_insecure_ssl=insecure)
     rows = Rows()
     rows.feed(page)
 
@@ -335,22 +378,26 @@ def bpsc_records():
         if any(k in txt for k in EXCLUDE):
             continue
         for a in row["links"]:
-            href = urljoin(BPSC_NOTICES, a["href"])
+            href = urljoin(notices_url, a["href"])
             if "/pages/notification-circulars/" not in href or href in seen:
                 continue
             seen.add(href)
             try:
-                item = bpsc_item(txt, href, BPSC_NOTICES)
+                item = portal_notice_item(prefix, org_bn, category, grade, txt, href, notices_url, insecure)
                 if item:
                     records.append(item)
             except Exception as e:
-                print(f"WARNING: BPSC notice skipped: {e}")
+                print(f"WARNING: {prefix} notice skipped: {e}")
             time.sleep(0.15)
+    return records
 
+
+def bpsc_noncadre_records():
+    records = []
+    seen = set()
     nc_page = fetch(BPSC_NONCADRE)
     lp = Links()
     lp.feed(nc_page)
-
     for a in lp.items:
         href = urljoin(BPSC_NONCADRE, a["href"])
         host = (urlparse(href).hostname or "").lower()
@@ -380,52 +427,76 @@ def bpsc_records():
             "source_name": "BPSC Official Non-Cadre Page",
             "source_url": BPSC_NONCADRE,
         })
-
     return records
 
 
-def main():
-    print("Reading Teletalk Alljobs (all pages, Grade 9-13 filter)...")
-    teletalk = teletalk_records()
-    print(f"Teletalk Grade 9-13 active records: {len(teletalk)}")
+def manual_records():
+    if not MANUAL.exists():
+        return []
+    try:
+        items = json.loads(MANUAL.read_text(encoding="utf-8"))
+        if not isinstance(items, list):
+            return []
+        now = datetime.now(timezone.utc)
+        return [x for x in items if isinstance(x, dict) and not (parse_date(x.get("deadline")) and parse_date(x.get("deadline")) <= now)]
+    except Exception as e:
+        print(f"WARNING: manual_jobs.json skipped: {e}")
+        return []
 
+
+def main():
+    teletalk = teletalk_records()
     bpsc = []
     try:
-        print("Reading BPSC official recruitment pages...")
-        bpsc = bpsc_records()
-        print(f"BPSC official notices: {len(bpsc)}")
+        bpsc = portal_notice_records(BPSC_NOTICES, "bpsc", "বাংলাদেশ সরকারি কর্ম কমিশন (BPSC)", "BPSC", "৯ম–১২তম গ্রেড") + bpsc_noncadre_records()
     except Exception as e:
-        print(f"WARNING: BPSC source unavailable: {e}")
+        print(f"WARNING: BPSC unavailable: {e}")
+
+    primary = []
+    try:
+        primary = portal_notice_records(DPE_NOTICES, "dpe", "প্রাথমিক শিক্ষা অধিদপ্তর (DPE)", "Primary", "১৩তম গ্রেড", insecure=True)
+    except Exception as e:
+        print(f"WARNING: DPE unavailable: {e}")
+
+    postal = []
+    try:
+        postal = portal_notice_records(BDPOST_NOTICES, "bdpost", "বাংলাদেশ ডাক বিভাগ", "Postal", "৯ম–১৬তম গ্রেড", insecure=True)
+    except Exception as e:
+        print(f"WARNING: BDPost unavailable: {e}")
+
+    manual = manual_records()
 
     combined = []
     seen = set()
-    for item in teletalk + bpsc:
-        key = item.get("details_url") or item.get("apply_url")
+    for item in manual + bpsc + primary + postal + teletalk:
+        key = item.get("details_url") or item.get("apply_url") or item.get("id")
         if key and key not in seen:
             seen.add(key)
             combined.append(item)
 
     if not combined:
-        raise RuntimeError("No records from Teletalk or BPSC. Previous feed preserved.")
+        raise RuntimeError("No records from official sources. Previous feed preserved.")
 
     payload = {
         "schema_version": 2,
         "updated_at": datetime.now(timezone.utc).isoformat(),
-        "source_count": 2,
+        "source_count": 4 + (1 if manual else 0),
         "job_count": len(combined),
-        "active_job_count": len(teletalk),
-        "official_notice_count": len(bpsc),
+        "active_job_count": len(teletalk) + len(manual),
+        "official_notice_count": len(bpsc) + len(primary) + len(postal),
         "jobs": combined,
         "official_sources": [
+            {"name": "বাংলাদেশ ব্যাংক e-Recruitment", "url": BB_PORTAL},
             {"name": "BPSC বিজ্ঞপ্তি ও প্রজ্ঞাপন", "url": BPSC_NOTICES},
-            {"name": "BPSC চলমান নন-ক্যাডার বিজ্ঞপ্তি", "url": BPSC_NONCADRE},
+            {"name": "প্রাথমিক শিক্ষা অধিদপ্তর (DPE)", "url": DPE_NOTICES},
+            {"name": "বাংলাদেশ ডাক বিভাগ", "url": BDPOST_NOTICES},
             {"name": "জাতীয় তথ্য বাতায়ন—নিয়োগ আবেদন সেবাসমূহ", "url": NATIONAL_PORTAL},
         ],
     }
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"SUCCESS: {len(combined)} total Grade 9-13 records saved.")
+    print(f"SUCCESS: {len(combined)} curated Grade 9-16 records saved.")
 
 
 if __name__ == "__main__":
