@@ -1,11 +1,6 @@
 {
-  "sources": [
-    {
-      "id": "teletalk_vas_live",
-      "name": "Teletalk VAS - Live Government Jobs",
-      "url": "https://vas.teletalk.com.bd/clientLivejobs.php",
-      "category": "Government",
-      "enabled": true
-    }
-  ]
+  "source_name": "Teletalk Alljobs - Government Live Jobs",
+  "listing_url": "https://alljobs.teletalk.com.bd/jobs?keyword=&orgid=1&posted=YES",
+  "base_url": "https://alljobs.teletalk.com.bd",
+  "category": "Government"
 }
