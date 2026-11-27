@@ -1,16 +1,11 @@
 #!/usr/bin/env python3
-"""Build Aspirant's Planner's government-job JSON feed from Teletalk's live list.
-
-The Teletalk VAS live list provides organization-level recruitment links and
-application dates; it does not provide individual post titles in this table.
-The app should label these as organization circulars and link to the official
-organization's Teletalk portal for the full circular and post details.
-"""
+"""Fetch live government job cards from Teletalk Alljobs and publish JSON."""
 from __future__ import annotations
 
 import json
 import re
 import sys
+import time
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -18,228 +13,240 @@ from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-CONFIG_FILE = ROOT / "config" / "sources.json"
-OUTPUT_FILE = ROOT / "data" / "jobs.json"
-TIMEOUT_SECONDS = 30
-USER_AGENT = "AspirantsPlannerJobFeed/1.0 (+https://github.com/)"
+CFG = json.loads(
+    (ROOT / "config/sources.json").read_text(encoding="utf-8")
+)
+OUT = ROOT / "data/jobs.json"
 
-class TableParser(HTMLParser):
-    """Extract HTML table rows while retaining anchor URLs and image alt text."""
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (compatible; AspirantsPlannerJobFeed/1.0)",
+    "Accept": "text/html,application/xhtml+xml"
+}
+
+
+def clean(text):
+    return re.sub(r"\s+", " ", text or "").strip()
+
+
+class LinkParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.tables = []
-        self.rows = []
-        self.row = None
-        self.cell = None
-        self.in_cell = False
-        self.in_anchor = False
-        self.anchor = None
-        self.in_img = False
+        self.links = []
+        self.active = None
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag == "table":
-            self.rows = []
-        elif tag == "tr":
-            self.row = []
-        elif tag in ("td", "th") and self.row is not None:
-            self.cell = {"text": "", "links": [], "images": []}
-            self.in_cell = True
-        elif tag == "a" and self.in_cell:
-            self.in_anchor = True
-            self.anchor = {"href": attrs.get("href", ""), "text": ""}
-        elif tag == "img" and self.in_cell:
-            self.cell["images"].append(attrs.get("alt", ""))
+        if tag == "a":
+            self.active = {
+                "href": attrs.get("href", ""),
+                "text": ""
+            }
 
     def handle_data(self, data):
-        if self.in_cell and self.cell is not None:
-            self.cell["text"] += data
-            if self.in_anchor and self.anchor is not None:
-                self.anchor["text"] += data
+        if self.active is not None:
+            self.active["text"] += data
 
     def handle_endtag(self, tag):
-        if tag == "a" and self.in_anchor:
-            self.cell["links"].append(self.anchor)
-            self.anchor = None
-            self.in_anchor = False
-        elif tag in ("td", "th") and self.in_cell and self.row is not None:
-            self.cell["text"] = clean(self.cell["text"])
-            self.row.append(self.cell)
-            self.cell = None
-            self.in_cell = False
-        elif tag == "tr" and self.row is not None:
-            if self.row:
-                self.rows.append(self.row)
-            self.row = None
-        elif tag == "table":
-            if self.rows:
-                self.tables.append(self.rows)
+        if tag == "a" and self.active is not None:
+            self.active["text"] = clean(self.active["text"])
+            self.links.append(self.active)
+            self.active = None
 
-def clean(value: str) -> str:
-    return re.sub(r"\s+", " ", value or "").strip()
 
-def fetch_html(url: str) -> str:
-    request = Request(url, headers={
-        "User-Agent": USER_AGENT,
-        "Accept": "text/html,application/xhtml+xml"
-    })
-    with urlopen(request, timeout=TIMEOUT_SECONDS) as response:
-        charset = response.headers.get_content_charset() or "utf-8"
-        return response.read().decode(charset, errors="replace")
+def fetch(url):
+    request = Request(url, headers=HEADERS)
 
-def parse_date(value: str) -> str:
-    value = clean(value)
-    for fmt in ("%d-%b-%Y", "%Y-%m-%d", "%d-%m-%Y", "%d/%m/%Y"):
-        try:
-            return datetime.strptime(value, fmt).date().isoformat()
-        except ValueError:
-            pass
-    return value
+    with urlopen(request, timeout=35) as response:
+        return response.read().decode(
+            response.headers.get_content_charset() or "utf-8",
+            "replace"
+        )
 
-def is_teletalk_url(url: str) -> bool:
-    try:
-        host = (urlparse(url).hostname or "").lower()
-        return host == "teletalk.com.bd" or host.endswith(".teletalk.com.bd")
-    except Exception:
-        return False
 
-def extract_live_jobs(html: str, source: dict) -> list[dict]:
-    parser = TableParser()
+def find_value(text, label):
+    plain = clean(re.sub(r"<[^>]+>", " ", text))
+
+    match = re.search(
+        label + r"\s*:?\s*(\d{4}-\d{2}-\d{2}(?:\s+\d{1,2}:\d{2}\s*[AP]M)?)",
+        plain,
+        re.I
+    )
+
+    return match.group(1) if match else ""
+
+
+def parse_detail(detail_url, listing_text):
+    html = fetch(detail_url)
+    plain = clean(re.sub(r"<[^>]+>", " ", html))
+
+    status_match = re.search(
+        r"\bStatus\s*:?\s*(Live|Closed|Upcoming)\b",
+        plain,
+        re.I
+    )
+
+    status = status_match.group(1).title() if status_match else ""
+
+    start = find_value(html, r"Application Start Date")
+    deadline = find_value(
+        html,
+        r"Application End Date|Application Deadline"
+    )
+
+    parser = LinkParser()
     parser.feed(html)
-    jobs = []
-    seen = set()
 
-    for table in parser.tables:
-        if not table:
-            continue
+    apply_url = ""
 
-        header = [clean(cell["text"]).lower() for cell in table[0]]
-        # Use the Teletalk table header to avoid confusing unrelated tables.
-        if "organization name" not in header or "weblink" not in header:
-            continue
+    for item in parser.links:
+        href = urljoin(detail_url, item["href"])
+        host = (urlparse(href).hostname or "").lower()
 
-        def col(*names):
-            for name in names:
-                for idx, item in enumerate(header):
-                    if name in item:
-                        return idx
-            return None
+        if (
+            href.startswith("https://")
+            and (host.endswith(".teletalk.com.bd")
+                 or host == "teletalk.com.bd")
+            and (
+                "apply" in item["text"].lower()
+                or "apply" in href.lower()
+            )
+        ):
+            apply_url = href
+            break
 
-        org_i = col("organization name")
-        short_i = col("short name")
-        start_i = col("start date")
-        end_i = col("end date")
-        status_i = col("status")
-        link_i = col("weblink")
+    if not apply_url:
+        for item in parser.links:
+            href = urljoin(detail_url, item["href"])
+            host = (urlparse(href).hostname or "").lower()
 
-        for row in table[1:]:
-            def cell_text(idx):
-                return clean(row[idx]["text"]) if idx is not None and idx < len(row) else ""
+            if href.startswith("https://") and host.endswith(".teletalk.com.bd"):
+                apply_url = href
+                break
 
-            organization = cell_text(org_i)
-            short_name = cell_text(short_i)
-            start_date = cell_text(start_i)
-            end_date = cell_text(end_i)
-            status = cell_text(status_i)
+    title_match = re.search(
+        r"<title[^>]*>(.*?)</title>",
+        html,
+        re.I | re.S
+    )
 
-            if not organization:
-                continue
-            if status and status.lower() not in {"live", "running", "open"}:
-                continue
+    title = ""
+    if title_match:
+        title = clean(
+            re.sub(r"<[^>]+>", " ", title_match.group(1))
+        )
 
-            portal = ""
-            if link_i is not None and link_i < len(row):
-                for link in row[link_i]["links"]:
-                    candidate = urljoin(source["url"], link.get("href", "").strip())
-                    if candidate.startswith(("http://", "https://")) and is_teletalk_url(candidate):
-                        portal = candidate
-                        break
+    title = listing_text or title or "Government job circular"
 
-            # Some versions place the apply link in another cell.
-            if not portal:
-                for cell in row:
-                    for link in cell["links"]:
-                        candidate = urljoin(source["url"], link.get("href", "").strip())
-                        if candidate.startswith(("http://", "https://")) and is_teletalk_url(candidate):
-                            portal = candidate
-                            break
-                    if portal:
-                        break
+    return {
+        "status": status,
+        "application_start": start,
+        "deadline": deadline,
+        "apply_url": apply_url,
+        "page_title": title
+    }
 
-            if not portal:
-                continue
-
-            key = portal.rstrip("/").lower()
-            if key in seen:
-                continue
-            seen.add(key)
-
-            jobs.append({
-                "id": re.sub(r"[^a-z0-9]+", "-", short_name.lower()).strip("-") or key,
-                "title": organization,
-                "organization": organization,
-                "short_name": short_name,
-                "category": source.get("category", "Government"),
-                "application_start": parse_date(start_date),
-                "deadline": parse_date(end_date),
-                "status": status or "Live",
-                "details_url": portal,
-                "apply_url": portal,
-                "source_name": source.get("name", "Teletalk"),
-                "source_url": source["url"],
-                "note": "Teletalk live list entry; open official portal for circular and post details."
-            })
-
-    return jobs
 
 def main():
-    config = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
-    sources = [s for s in config.get("sources", []) if s.get("enabled", True)]
-    if not sources:
-        raise RuntimeError("No enabled sources in config/sources.json")
+    listing_url = CFG["listing_url"]
 
-    collected = []
-    successful = 0
-    errors = []
+    html = fetch(listing_url)
 
-    for source in sources:
+    parser = LinkParser()
+    parser.feed(html)
+
+    found = {}
+
+    for link in parser.links:
+        href = urljoin(CFG["base_url"], link["href"])
+
+        if re.search(
+            r"/jobs/government/\d+",
+            urlparse(href).path
+        ):
+            found[href] = link["text"]
+
+    if not found:
+        raise RuntimeError(
+            "No government job detail links found. "
+            "The website structure may have changed."
+        )
+
+    jobs = []
+    today = datetime.now().date()
+
+    for detail_url, card_title in found.items():
         try:
-            html = fetch_html(source["url"])
-            jobs = extract_live_jobs(html, source)
-            if not jobs:
-                raise RuntimeError("No live job rows parsed; source page layout may have changed.")
-            successful += 1
-            collected.extend(jobs)
-            print(f'{source["name"]}: parsed {len(jobs)} live entries')
+            detail = parse_detail(detail_url, card_title)
+
+            if detail["status"].lower() != "live":
+                continue
+
+            deadline = detail["deadline"]
+
+            if deadline:
+                date_match = re.search(
+                    r"\d{4}-\d{2}-\d{2}",
+                    deadline
+                )
+
+                if date_match:
+                    end_date = datetime.strptime(
+                        date_match.group(),
+                        "%Y-%m-%d"
+                    ).date()
+
+                    if end_date < today:
+                        continue
+
+            jobs.append({
+                "id": urlparse(detail_url).path.rstrip("/").split("/")[-1],
+                "title": detail["page_title"],
+                "organization": "",
+                "category": CFG.get("category", "Government"),
+                "application_start": detail["application_start"],
+                "deadline": deadline,
+                "status": "Live",
+                "details_url": detail_url,
+                "apply_url": detail["apply_url"] or detail_url,
+                "source_name": CFG["source_name"],
+                "source_url": listing_url
+            })
+
+            time.sleep(0.2)
+
         except Exception as exc:
-            message = f'{source.get("name", source.get("url"))}: {exc}'
-            errors.append(message)
-            print("WARNING:", message, file=sys.stderr)
+            print(
+                f"WARNING: Could not parse {detail_url}: {exc}",
+                file=sys.stderr
+            )
 
-    if successful == 0:
-        if OUTPUT_FILE.exists():
-            print("All sources failed; previous data/jobs.json preserved.")
-            return
-        raise RuntimeError("All configured sources failed: " + "; ".join(errors))
-
-    unique = {}
-    for item in collected:
-        unique[item["details_url"].rstrip("/").lower()] = item
+    if not jobs:
+        raise RuntimeError(
+            "No valid Live government jobs were parsed. "
+            "Previous feed preserved."
+        )
 
     payload = {
         "schema_version": 1,
         "updated_at": datetime.now(timezone.utc).isoformat(),
-        "source_count": successful,
-        "job_count": len(unique),
-        "jobs": list(unique.values())
+        "source_count": 1,
+        "job_count": len(jobs),
+        "jobs": jobs
     }
 
-    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_FILE.write_text(
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+
+    OUT.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8"
     )
-    print(f"SUCCESS: wrote {len(unique)} live organization entries to data/jobs.json")
+
+    print(f"SUCCESS: wrote {len(jobs)} live government job entries.")
+
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        raise
