@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-03T08:39:43.012318+00:00",
+  "updated_at": "2026-12-03T14:22:35.412782+00:00",
   "source_count": 4,
-  "job_count": 161,
-  "active_job_count": 160,
+  "job_count": 160,
+  "active_job_count": 159,
   "official_notice_count": 2,
   "jobs": [
     {
@@ -2666,24 +2666,6 @@
       "application_status": "আবেদন চলমান—অফিসিয়াল পেজে যাচাই করুন",
       "apply_url": "https://tax18.teletalk.com.bd/tax18_2026/",
       "details_url": "https://alljobs.teletalk.com.bd/jobs/government/985?jobId=15299",
-      "source_name": "Teletalk Alljobs",
-      "source_url": "https://alljobs.teletalk.com.bd/"
-    },
-    {
-      "id": "teletalk-15286",
-      "title": "Steno-Typist Cum Computer Operator",
-      "title_bn": "সাঁট-মুদ্রাক্ষরিক কাম কম্পিউটার অপারেটর",
-      "organization": "Ministry of Defence (MOD)",
-      "organization_bn": "",
-      "vacancy": "03",
-      "category": "Government",
-      "grade": "১৪তম গ্রেড",
-      "application_start": "2026-11-12T04:00:00.000Z",
-      "deadline": "2026-12-03T11:00:00.000Z",
-      "status": "Live",
-      "application_status": "আবেদন চলমান—অফিসিয়াল পেজে যাচাই করুন",
-      "apply_url": "https://mod.teletalk.com.bd/mod_2026/",
-      "details_url": "https://alljobs.teletalk.com.bd/jobs/government/482?jobId=15286",
       "source_name": "Teletalk Alljobs",
       "source_url": "https://alljobs.teletalk.com.bd/"
     },
