@@ -1,28 +1,11 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-13T13:33:53.123879+00:00",
+  "updated_at": "2026-12-13T19:22:09.194358+00:00",
   "source_count": 4,
-  "job_count": 136,
+  "job_count": 135,
   "active_job_count": 135,
-  "official_notice_count": 2,
+  "official_notice_count": 0,
   "jobs": [
-    {
-      "id": "bpsc-noncadre-d73627cbf6acb9",
-      "title": "বিজ্ঞপ্তির ক্রমিক নম্বর ৭৮- ৮২ (উচ্চতর)",
-      "title_bn": "বিজ্ঞপ্তির ক্রমিক নম্বর ৭৮- ৮২ (উচ্চতর)",
-      "organization": "বাংলাদেশ সরকারি কর্ম কমিশন (BPSC)",
-      "organization_bn": "বাংলাদেশ সরকারি কর্ম কমিশন (BPSC)",
-      "category": "BPSC Non-Cadre",
-      "grade": "৯ম–১২তম গ্রেড",
-      "application_start": "",
-      "deadline": "",
-      "status": "Notice",
-      "application_status": "বিজ্ঞপ্তিতে আবেদন সময়সীমা যাচাই করুন",
-      "apply_url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bpsc/2026/9/045c4d33-82cd-48fb-963b-e304d06fb464.pdf",
-      "details_url": "https://bpsc.gov.bd/pages/static-pages/6ad5e44f3c97e6c4ab675017",
-      "source_name": "BPSC Official Non-Cadre Page",
-      "source_url": "https://bpsc.gov.bd/pages/static-pages/6ad5e44f3c97e6c4ab675017"
-    },
     {
       "id": "teletalk-15687",
       "title": "Computer Operator",
