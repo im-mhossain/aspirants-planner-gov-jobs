@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-25T13:42:09.156311+00:00",
+  "updated_at": "2026-12-25T22:53:54.102958+00:00",
   "source_count": 8,
-  "job_count": 142,
-  "active_job_count": 141,
+  "job_count": 141,
+  "active_job_count": 140,
   "official_notice_count": 2,
   "jobs": [
     {
@@ -2140,22 +2140,6 @@
       "status": "Live",
       "apply_url": "",
       "details_url": "https://biddabari.com/job-circular-details/bangladesh-water-development-board-job-circular-2026",
-      "source_name": "Biddabari",
-      "source_url": "https://biddabari.com/job-circular"
-    },
-    {
-      "id": "ref-bangladesh-police-si-job-circular-2026-sub-inspector",
-      "title": "বাংলাদেশ পুলিশে উপপরিদর্শক (এসআই) পদে নিয়োগ বিজ্ঞপ্তি",
-      "title_bn": "বাংলাদেশ পুলিশে উপপরিদর্শক (এসআই) পদে নিয়োগ বিজ্ঞপ্তি",
-      "organization": "বাংলাদেশ পুলিশে উপপরিদর্শক (এসআই) পদে নিয়োগ বিজ্ঞপ্তি",
-      "organization_bn": "বাংলাদেশ পুলিশে উপপরিদর্শক (এসআই) পদে নিয়োগ বিজ্ঞপ্তি",
-      "category": "Government",
-      "grade": "",
-      "vacancy": "",
-      "deadline": "2026-12-26T23:59:00+06:00",
-      "status": "Live",
-      "apply_url": "",
-      "details_url": "https://biddabari.com/job-circular-details/bangladesh-police-si-job-circular-2026-sub-inspector",
       "source_name": "Biddabari",
       "source_url": "https://biddabari.com/job-circular"
     },
