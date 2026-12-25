@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-25T05:57:13.204565+00:00",
+  "updated_at": "2026-12-25T13:42:09.156311+00:00",
   "source_count": 8,
   "job_count": 142,
   "active_job_count": 141,
@@ -1680,24 +1680,6 @@
       "source_url": "https://alljobs.teletalk.com.bd/"
     },
     {
-      "id": "teletalk-15417",
-      "title": "Statistician",
-      "title_bn": "পরিসংখ্যানবিদ",
-      "organization": "Civil Surgeon Office, Sylhet (CSSYLHET)",
-      "organization_bn": "",
-      "vacancy": "06",
-      "category": "Government",
-      "grade": "১০ম গ্রেড",
-      "application_start": "2026-11-26T04:00:00.000Z",
-      "deadline": "2026-12-25T10:00:00.000Z",
-      "status": "Live",
-      "application_status": "আবেদন চলমান—অফিসিয়াল পেজে যাচাই করুন",
-      "apply_url": "https://cssylhet.teletalk.com.bd/cssylhet2026/",
-      "details_url": "https://alljobs.teletalk.com.bd/jobs/government/803?jobId=15417",
-      "source_name": "Teletalk Alljobs",
-      "source_url": "https://alljobs.teletalk.com.bd/"
-    },
-    {
       "id": "ref-university-of-bogura",
       "title": "বগুড়া বিশ্ববিদ্যালয় নিয়োগ বিজ্ঞপ্তি ২০২৬",
       "title_bn": "বগুড়া বিশ্ববিদ্যালয় নিয়োগ বিজ্ঞপ্তি ২০২৬",
@@ -1824,6 +1806,22 @@
       "details_url": "https://govtjobs.bd/mora/",
       "source_name": "GovtJobs BD",
       "source_url": "https://govtjobs.bd/"
+    },
+    {
+      "id": "ref-zila-parishad-naogaon-job-circular",
+      "title": "নওগাঁ জেলা পরিষদ কার্যালয় নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "title_bn": "নওগাঁ জেলা পরিষদ কার্যালয় নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "organization": "নওগাঁ জেলা পরিষদ কার্যালয় নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "organization_bn": "নওগাঁ জেলা পরিষদ কার্যালয় নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "category": "Government",
+      "grade": "",
+      "vacancy": "",
+      "deadline": "2027-01-22T23:59:00+06:00",
+      "status": "Live",
+      "apply_url": "https://zpngn.teletalk.com.bd/",
+      "details_url": "https://teletalkjob.com/zila-parishad-naogaon-job-circular/",
+      "source_name": "Teletalk Job",
+      "source_url": "https://teletalkjob.com/"
     },
     {
       "id": "ref-dc-khagrachhari-job-circular",
