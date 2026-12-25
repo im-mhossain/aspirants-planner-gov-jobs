@@ -9,7 +9,9 @@ import sys
 import time
 from datetime import datetime, timezone
 from html.parser import HTMLParser
+from html import unescape
 from pathlib import Path
+from extra_sources import extra_records
 from urllib.parse import urlencode, urljoin, urlparse
 from urllib.request import Request, urlopen
 
@@ -474,15 +476,26 @@ def main():
             seen.add(key)
             combined.append(item)
 
+    extra = []
+    try:
+        extra = extra_records([])
+    except Exception as e:
+        print(f"WARNING: reference sites unavailable: {e}")
+    # শুধু দেওয়া তিন সাইট। খুব কম পাওয়া গেলে পুরোনো সোর্স থাকে, যাতে তালিকা ফাঁকা না হয়।
+    if len(extra) >= 5:
+        combined = extra + manual
+    else:
+        print(f"WARNING: only {len(extra)} from reference sites, keeping previous sources")
+
     if not combined:
         raise RuntimeError("No records from official sources. Previous feed preserved.")
 
     payload = {
         "schema_version": 2,
         "updated_at": datetime.now(timezone.utc).isoformat(),
-        "source_count": 4 + (1 if manual else 0),
+        "source_count": 8 + (1 if manual else 0),
         "job_count": len(combined),
-        "active_job_count": len(teletalk) + len(manual),
+        "active_job_count": len(teletalk) + len(extra) + len(manual),
         "official_notice_count": len(bpsc) + len(primary) + len(postal),
         "jobs": combined,
         "official_sources": [
