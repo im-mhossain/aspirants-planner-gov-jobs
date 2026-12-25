@@ -478,14 +478,11 @@ def main():
 
     extra = []
     try:
-        extra = extra_records([])
+        extra = extra_records(combined)
     except Exception as e:
         print(f"WARNING: reference sites unavailable: {e}")
-    # শুধু দেওয়া তিন সাইট। খুব কম পাওয়া গেলে পুরোনো সোর্স থাকে, যাতে তালিকা ফাঁকা না হয়।
-    if len(extra) >= 5:
-        combined = extra + manual
-    else:
-        print(f"WARNING: only {len(extra)} from reference sites, keeping previous sources")
+    # সরকারি পোর্টালের তালিকা থাকে, রেফারেন্স সাইটের নতুনগুলো তার সাথে যোগ হয়
+    combined += extra
 
     if not combined:
         raise RuntimeError("No records from official sources. Previous feed preserved.")
