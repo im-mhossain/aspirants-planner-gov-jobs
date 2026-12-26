@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-26T12:58:48.456678+00:00",
+  "updated_at": "2026-12-26T21:47:44.103738+00:00",
   "source_count": 8,
-  "job_count": 143,
-  "active_job_count": 142,
+  "job_count": 144,
+  "active_job_count": 143,
   "official_notice_count": 2,
   "jobs": [
     {
@@ -2080,22 +2080,6 @@
       "source_url": "https://teletalkjob.com/"
     },
     {
-      "id": "ref-bangladesh-police-si-job-circular",
-      "title": "বাংলাদেশ পুলিশ এসআই নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "title_bn": "বাংলাদেশ পুলিশ এসআই নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "organization": "বাংলাদেশ পুলিশ এসআই নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "organization_bn": "বাংলাদেশ পুলিশ এসআই নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "category": "Government",
-      "grade": "",
-      "vacancy": "",
-      "deadline": "2026-12-26T23:59:00+06:00",
-      "status": "Live",
-      "apply_url": "http://police.teletalk.com.bd",
-      "details_url": "https://teletalkjob.com/bangladesh-police-si-job-circular/",
-      "source_name": "Teletalk Job",
-      "source_url": "https://teletalkjob.com/"
-    },
-    {
       "id": "ref-bwdb-job-circular-2026",
       "title": "বাংলাদেশ পানি উন্নয়ন বোর্ড (BWDB) নিয়োগ বিজ্ঞপ্তি ২০২৬: ৮৭৯ পদে মেগা নিয়োগ",
       "title_bn": "বাংলাদেশ পানি উন্নয়ন বোর্ড (BWDB) নিয়োগ বিজ্ঞপ্তি ২০২৬: ৮৭৯ পদে মেগা নিয়োগ",
@@ -2476,6 +2460,38 @@
       "status": "Live",
       "apply_url": "",
       "details_url": "https://biddabari.com/job-circular-details/bangladesh-bank-assistant-director-research-job-circular-2026",
+      "source_name": "Biddabari",
+      "source_url": "https://biddabari.com/job-circular"
+    },
+    {
+      "id": "ref-university-grants-commission-bangladesh-ugc-job-circular-2026",
+      "title": "বাংলাদেশ বিশ্ববিদ্যালয় মঞ্জুরী কমিশন নিয়োগ বিজ্ঞপ্তি",
+      "title_bn": "বাংলাদেশ বিশ্ববিদ্যালয় মঞ্জুরী কমিশন নিয়োগ বিজ্ঞপ্তি",
+      "organization": "বাংলাদেশ বিশ্ববিদ্যালয় মঞ্জুরী কমিশন নিয়োগ বিজ্ঞপ্তি",
+      "organization_bn": "বাংলাদেশ বিশ্ববিদ্যালয় মঞ্জুরী কমিশন নিয়োগ বিজ্ঞপ্তি",
+      "category": "Government",
+      "grade": "",
+      "vacancy": "",
+      "deadline": "2027-01-20T23:59:00+06:00",
+      "status": "Live",
+      "apply_url": "",
+      "details_url": "https://biddabari.com/job-circular-details/university-grants-commission-bangladesh-ugc-job-circular-2026",
+      "source_name": "Biddabari",
+      "source_url": "https://biddabari.com/job-circular"
+    },
+    {
+      "id": "ref-government-accommodation-directorate-dga-job-circular-2026",
+      "title": "সরকারি আবাসন পরিদপ্তর নিয়োগ বিজ্ঞপ্তি",
+      "title_bn": "সরকারি আবাসন পরিদপ্তর নিয়োগ বিজ্ঞপ্তি",
+      "organization": "সরকারি আবাসন পরিদপ্তর নিয়োগ বিজ্ঞপ্তি",
+      "organization_bn": "সরকারি আবাসন পরিদপ্তর নিয়োগ বিজ্ঞপ্তি",
+      "category": "Government",
+      "grade": "",
+      "vacancy": "",
+      "deadline": "2027-01-31T23:59:00+06:00",
+      "status": "Live",
+      "apply_url": "",
+      "details_url": "https://biddabari.com/job-circular-details/government-accommodation-directorate-dga-job-circular-2026",
       "source_name": "Biddabari",
       "source_url": "https://biddabari.com/job-circular"
     }
