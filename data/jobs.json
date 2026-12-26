@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-26T05:50:08.559322+00:00",
+  "updated_at": "2026-12-26T12:58:48.456678+00:00",
   "source_count": 8,
-  "job_count": 141,
-  "active_job_count": 140,
+  "job_count": 143,
+  "active_job_count": 142,
   "official_notice_count": 2,
   "jobs": [
     {
@@ -2416,6 +2416,22 @@
       "source_url": "https://biddabari.com/job-circular"
     },
     {
+      "id": "ref-anti-corruption-commission-acc-job-circular-2026-40-posts",
+      "title": "দুর্নীতি দমন কমিশন নিয়োগ বিজ্ঞপ্তি",
+      "title_bn": "দুর্নীতি দমন কমিশন নিয়োগ বিজ্ঞপ্তি",
+      "organization": "দুর্নীতি দমন কমিশন নিয়োগ বিজ্ঞপ্তি",
+      "organization_bn": "দুর্নীতি দমন কমিশন নিয়োগ বিজ্ঞপ্তি",
+      "category": "Government",
+      "grade": "",
+      "vacancy": "",
+      "deadline": "2027-01-14T23:59:00+06:00",
+      "status": "Live",
+      "apply_url": "",
+      "details_url": "https://biddabari.com/job-circular-details/anti-corruption-commission-acc-job-circular-2026-40-posts",
+      "source_name": "Biddabari",
+      "source_url": "https://biddabari.com/job-circular"
+    },
+    {
       "id": "ref-forest-department-ccffd-job-circular-2026",
       "title": "বন অধিদপ্তর নিয়োগ বিজ্ঞপ্তি",
       "title_bn": "বন অধিদপ্তর নিয়োগ বিজ্ঞপ্তি",
@@ -2444,6 +2460,22 @@
       "status": "Live",
       "apply_url": "",
       "details_url": "https://biddabari.com/job-circular-details/dc-office-sylhet-job-circular-2026",
+      "source_name": "Biddabari",
+      "source_url": "https://biddabari.com/job-circular"
+    },
+    {
+      "id": "ref-bangladesh-bank-assistant-director-research-job-circular-2026",
+      "title": "বাংলাদেশ ব্যাংকে সহকারী পরিচালক (গবেষণা) পদে নিয়োগ বিজ্ঞপ্তি",
+      "title_bn": "বাংলাদেশ ব্যাংকে সহকারী পরিচালক (গবেষণা) পদে নিয়োগ বিজ্ঞপ্তি",
+      "organization": "বাংলাদেশ ব্যাংকে সহকারী পরিচালক (গবেষণা) পদে নিয়োগ বিজ্ঞপ্তি",
+      "organization_bn": "বাংলাদেশ ব্যাংকে সহকারী পরিচালক (গবেষণা) পদে নিয়োগ বিজ্ঞপ্তি",
+      "category": "Government",
+      "grade": "",
+      "vacancy": "",
+      "deadline": "2027-01-17T23:59:00+06:00",
+      "status": "Live",
+      "apply_url": "",
+      "details_url": "https://biddabari.com/job-circular-details/bangladesh-bank-assistant-director-research-job-circular-2026",
       "source_name": "Biddabari",
       "source_url": "https://biddabari.com/job-circular"
     }
