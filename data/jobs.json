@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-27T13:10:45.971833+00:00",
+  "updated_at": "2026-12-27T22:14:34.823574+00:00",
   "source_count": 8,
-  "job_count": 146,
-  "active_job_count": 145,
+  "job_count": 145,
+  "active_job_count": 144,
   "official_notice_count": 2,
   "jobs": [
     {
@@ -1762,22 +1762,6 @@
       "status": "Live",
       "apply_url": "",
       "details_url": "https://govtjobs.bd/university-of-bogura/",
-      "source_name": "GovtJobs BD",
-      "source_url": "https://govtjobs.bd/"
-    },
-    {
-      "id": "ref-dhaka-dental-college",
-      "title": "ঢাকা ডেন্টাল কলেজ নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "title_bn": "ঢাকা ডেন্টাল কলেজ নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "organization": "ঢাকা ডেন্টাল কলেজ নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "organization_bn": "ঢাকা ডেন্টাল কলেজ নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "category": "Government",
-      "grade": "",
-      "vacancy": "46",
-      "deadline": "2026-12-27T23:59:00+06:00",
-      "status": "Live",
-      "apply_url": "",
-      "details_url": "https://govtjobs.bd/dhaka-dental-college/",
       "source_name": "GovtJobs BD",
       "source_url": "https://govtjobs.bd/"
     },
