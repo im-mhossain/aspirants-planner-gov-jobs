@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-28T06:19:44.031425+00:00",
+  "updated_at": "2026-12-28T16:50:24.693570+00:00",
   "source_count": 8,
   "job_count": 146,
   "active_job_count": 145,
@@ -1482,24 +1482,6 @@
       "source_url": "https://alljobs.teletalk.com.bd/"
     },
     {
-      "id": "teletalk-15636",
-      "title": "Computer Operator",
-      "title_bn": "কম্পিউটার অপারেটর",
-      "organization": "Customs, Excise & VAT Commissionerate, Sylhet(SYLVAT)",
-      "organization_bn": "কাস্টমস, এক্সাইজ ও ভ্যাট কমিশনারেট, সিলেট",
-      "vacancy": "01",
-      "category": "Government",
-      "grade": "১৩তম গ্রেড",
-      "application_start": "2026-12-06T03:00:00.000Z",
-      "deadline": "2026-12-28T09:00:00.000Z",
-      "status": "Live",
-      "application_status": "আবেদন চলমান—অফিসিয়াল পেজে যাচাই করুন",
-      "apply_url": "https://sylvat.teletalk.com.bd/",
-      "details_url": "https://alljobs.teletalk.com.bd/jobs/government/891?jobId=15636",
-      "source_name": "Teletalk Alljobs",
-      "source_url": "https://alljobs.teletalk.com.bd/"
-    },
-    {
       "id": "teletalk-15444",
       "title": "Postal Operator (Kishoreganj HO)",
       "title_bn": "পোস্টাল অপারেটর (কিশোরগঞ্জ প্রধান ডাকঘর)",
@@ -1732,6 +1714,22 @@
       "details_url": "https://alljobs.teletalk.com.bd/jobs/government/1181?jobId=15431",
       "source_name": "Teletalk Alljobs",
       "source_url": "https://alljobs.teletalk.com.bd/"
+    },
+    {
+      "id": "ref-chic",
+      "title": "কাস্টমস হাউস আইসিডি চট্টগ্রাম (CHIC) নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "title_bn": "কাস্টমস হাউস আইসিডি চট্টগ্রাম (CHIC) নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "organization": "কাস্টমস হাউস আইসিডি চট্টগ্রাম (CHIC) নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "organization_bn": "কাস্টমস হাউস আইসিডি চট্টগ্রাম (CHIC) নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "category": "Government",
+      "grade": "",
+      "vacancy": "131",
+      "deadline": "2027-01-20T23:59:00+06:00",
+      "status": "Live",
+      "apply_url": "https://career.nbr.gov.bd",
+      "details_url": "https://govtjobs.bd/chic/",
+      "source_name": "GovtJobs BD",
+      "source_url": "https://govtjobs.bd/"
     },
     {
       "id": "ref-dscc",
