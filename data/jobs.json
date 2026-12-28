@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-27T22:14:34.823574+00:00",
+  "updated_at": "2026-12-28T06:19:44.031425+00:00",
   "source_count": 8,
-  "job_count": 145,
-  "active_job_count": 144,
+  "job_count": 146,
+  "active_job_count": 145,
   "official_notice_count": 2,
   "jobs": [
     {
@@ -1734,6 +1734,22 @@
       "source_url": "https://alljobs.teletalk.com.bd/"
     },
     {
+      "id": "ref-dscc",
+      "title": "ঢাকা দক্ষিণ সিটি কর্পোরেশন (DSCC) নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "title_bn": "ঢাকা দক্ষিণ সিটি কর্পোরেশন (DSCC) নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "organization": "ঢাকা দক্ষিণ সিটি কর্পোরেশন (DSCC) নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "organization_bn": "ঢাকা দক্ষিণ সিটি কর্পোরেশন (DSCC) নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "category": "Government",
+      "grade": "",
+      "vacancy": "1,810",
+      "deadline": "2027-01-17T23:59:00+06:00",
+      "status": "Live",
+      "apply_url": "https://www.dscc.gov.bd",
+      "details_url": "https://govtjobs.bd/dscc/",
+      "source_name": "GovtJobs BD",
+      "source_url": "https://govtjobs.bd/"
+    },
+    {
       "id": "ref-biwtc",
       "title": "বাংলাদেশ অভ্যন্তরীণ নৌপরিবহন কর্পোরেশন (BIWTC) নিয়োগ বিজ্ঞপ্তি ২০২৬",
       "title_bn": "বাংলাদেশ অভ্যন্তরীণ নৌপরিবহন কর্পোরেশন (BIWTC) নিয়োগ বিজ্ঞপ্তি ২০২৬",
@@ -1826,22 +1842,6 @@
       "status": "Live",
       "apply_url": "https://www.dncc.gov.bd",
       "details_url": "https://govtjobs.bd/dncc/",
-      "source_name": "GovtJobs BD",
-      "source_url": "https://govtjobs.bd/"
-    },
-    {
-      "id": "ref-mora",
-      "title": "ধর্ম বিষয়ক মন্ত্রণালয় (MORA) নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "title_bn": "ধর্ম বিষয়ক মন্ত্রণালয় (MORA) নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "organization": "ধর্ম বিষয়ক মন্ত্রণালয় (MORA) নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "organization_bn": "ধর্ম বিষয়ক মন্ত্রণালয় (MORA) নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "category": "Government",
-      "grade": "",
-      "vacancy": "10",
-      "deadline": "2027-01-10T23:59:00+06:00",
-      "status": "Live",
-      "apply_url": "https://mora.teletalk.com.bd",
-      "details_url": "https://govtjobs.bd/mora/",
       "source_name": "GovtJobs BD",
       "source_url": "https://govtjobs.bd/"
     },
@@ -1970,6 +1970,22 @@
       "status": "Live",
       "apply_url": "https://brri.teletalk.com.bd",
       "details_url": "https://teletalkjob.com/brri-job-circular/",
+      "source_name": "Teletalk Job",
+      "source_url": "https://teletalkjob.com/"
+    },
+    {
+      "id": "ref-mora-job-circular",
+      "title": "ধর্ম বিষয়ক মন্ত্রণালয় ১০ পদে নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "title_bn": "ধর্ম বিষয়ক মন্ত্রণালয় ১০ পদে নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "organization": "ধর্ম বিষয়ক মন্ত্রণালয় ১০ পদে নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "organization_bn": "ধর্ম বিষয়ক মন্ত্রণালয় ১০ পদে নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "category": "Government",
+      "grade": "",
+      "vacancy": "",
+      "deadline": "2027-01-10T23:59:00+06:00",
+      "status": "Live",
+      "apply_url": "https://mora.teletalk.com.bd",
+      "details_url": "https://teletalkjob.com/mora-job-circular/",
       "source_name": "Teletalk Job",
       "source_url": "https://teletalkjob.com/"
     },
