@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-29T01:52:41.402479+00:00",
+  "updated_at": "2026-12-29T15:00:12.024328+00:00",
   "source_count": 8,
-  "job_count": 146,
-  "active_job_count": 145,
+  "job_count": 148,
+  "active_job_count": 147,
   "official_notice_count": 2,
   "jobs": [
     {
@@ -1716,6 +1716,22 @@
       "source_url": "https://alljobs.teletalk.com.bd/"
     },
     {
+      "id": "ref-52nd-bcs",
+      "title": "৫২তম বিসিএস (বিশেষ) পরীক্ষা বিজ্ঞপ্তি ২০২৬",
+      "title_bn": "৫২তম বিসিএস (বিশেষ) পরীক্ষা বিজ্ঞপ্তি ২০২৬",
+      "organization": "৫২তম বিসিএস (বিশেষ) পরীক্ষা বিজ্ঞপ্তি ২০২৬",
+      "organization_bn": "৫২তম বিসিএস (বিশেষ) পরীক্ষা বিজ্ঞপ্তি ২০২৬",
+      "category": "Government",
+      "grade": "",
+      "vacancy": "700",
+      "deadline": "2027-01-31T23:59:00+06:00",
+      "status": "Live",
+      "apply_url": "http://bpsc.teletalk.com.bd",
+      "details_url": "https://govtjobs.bd/52nd-bcs/",
+      "source_name": "GovtJobs BD",
+      "source_url": "https://govtjobs.bd/"
+    },
+    {
       "id": "ref-chic",
       "title": "কাস্টমস হাউস আইসিডি চট্টগ্রাম (CHIC) নিয়োগ বিজ্ঞপ্তি ২০২৬",
       "title_bn": "কাস্টমস হাউস আইসিডি চট্টগ্রাম (CHIC) নিয়োগ বিজ্ঞপ্তি ২০২৬",
@@ -1842,6 +1858,22 @@
       "details_url": "https://govtjobs.bd/dncc/",
       "source_name": "GovtJobs BD",
       "source_url": "https://govtjobs.bd/"
+    },
+    {
+      "id": "ref-ugc-job-circular",
+      "title": "৫০ পদে বাংলাদেশ বিশ্ববিদ্যালয় মঞ্জুরি কমিশন নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "title_bn": "৫০ পদে বাংলাদেশ বিশ্ববিদ্যালয় মঞ্জুরি কমিশন নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "organization": "৫০ পদে বাংলাদেশ বিশ্ববিদ্যালয় মঞ্জুরি কমিশন নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "organization_bn": "৫০ পদে বাংলাদেশ বিশ্ববিদ্যালয় মঞ্জুরি কমিশন নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "category": "Government",
+      "grade": "",
+      "vacancy": "",
+      "deadline": "2027-01-20T23:59:00+06:00",
+      "status": "Live",
+      "apply_url": "https://www.ugc.gov.bd/",
+      "details_url": "https://teletalkjob.com/ugc-job-circular/",
+      "source_name": "Teletalk Job",
+      "source_url": "https://teletalkjob.com/"
     },
     {
       "id": "ref-zila-parishad-naogaon-job-circular",
@@ -2140,7 +2172,7 @@
       "category": "Government",
       "grade": "",
       "vacancy": "",
-      "deadline": "2027-01-17T23:59:00+06:00",
+      "deadline": "2027-01-11T23:59:00+06:00",
       "status": "Live",
       "apply_url": "",
       "details_url": "https://biddabari.com/job-circular-details/bangladesh-bank-assistant-director-job-circular-2026-150-post",
