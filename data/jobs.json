@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-29T23:34:44.626118+00:00",
+  "updated_at": "2026-12-30T06:16:00.626448+00:00",
   "source_count": 8,
-  "job_count": 146,
-  "active_job_count": 145,
+  "job_count": 149,
+  "active_job_count": 148,
   "official_notice_count": 2,
   "jobs": [
     {
@@ -1860,6 +1860,38 @@
       "source_url": "https://govtjobs.bd/"
     },
     {
+      "id": "ref-customs-house-chattogram-job-circular",
+      "title": "১৩১ পদে কাস্টমস হাউস চট্টগ্রাম নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "title_bn": "১৩১ পদে কাস্টমস হাউস চট্টগ্রাম নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "organization": "১৩১ পদে কাস্টমস হাউস চট্টগ্রাম নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "organization_bn": "১৩১ পদে কাস্টমস হাউস চট্টগ্রাম নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "category": "Government",
+      "grade": "",
+      "vacancy": "",
+      "deadline": "2027-01-20T23:59:00+06:00",
+      "status": "Live",
+      "apply_url": "https://career.nbr.gov.bd/",
+      "details_url": "https://teletalkjob.com/customs-house-chattogram-job-circular/",
+      "source_name": "Teletalk Job",
+      "source_url": "https://teletalkjob.com/"
+    },
+    {
+      "id": "ref-dc-office-sherpur-job-circular",
+      "title": "১১ পদে শেরপুর জেলা প্রশাসকের কার্যালয় নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "title_bn": "১১ পদে শেরপুর জেলা প্রশাসকের কার্যালয় নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "organization": "১১ পদে শেরপুর জেলা প্রশাসকের কার্যালয় নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "organization_bn": "১১ পদে শেরপুর জেলা প্রশাসকের কার্যালয় নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "category": "Government",
+      "grade": "",
+      "vacancy": "",
+      "deadline": "2027-01-31T23:59:00+06:00",
+      "status": "Live",
+      "apply_url": "http://dcsherpur.teletalk.com.bd/",
+      "details_url": "https://teletalkjob.com/dc-office-sherpur-job-circular/",
+      "source_name": "Teletalk Job",
+      "source_url": "https://teletalkjob.com/"
+    },
+    {
       "id": "ref-ugc-job-circular",
       "title": "৫০ পদে বাংলাদেশ বিশ্ববিদ্যালয় মঞ্জুরি কমিশন নিয়োগ বিজ্ঞপ্তি ২০২৬",
       "title_bn": "৫০ পদে বাংলাদেশ বিশ্ববিদ্যালয় মঞ্জুরি কমিশন নিয়োগ বিজ্ঞপ্তি ২০২৬",
@@ -2528,6 +2560,22 @@
       "status": "Live",
       "apply_url": "",
       "details_url": "https://biddabari.com/job-circular-details/government-accommodation-directorate-dga-job-circular-2026",
+      "source_name": "Biddabari",
+      "source_url": "https://biddabari.com/job-circular"
+    },
+    {
+      "id": "ref-dhaka-south-city-corporation-dscc-job-circular-2026",
+      "title": "ঢাকা দক্ষিণ সিটি কর্পোরেশন নিয়োগ বিজ্ঞপ্তি",
+      "title_bn": "ঢাকা দক্ষিণ সিটি কর্পোরেশন নিয়োগ বিজ্ঞপ্তি",
+      "organization": "ঢাকা দক্ষিণ সিটি কর্পোরেশন নিয়োগ বিজ্ঞপ্তি",
+      "organization_bn": "ঢাকা দক্ষিণ সিটি কর্পোরেশন নিয়োগ বিজ্ঞপ্তি",
+      "category": "Government",
+      "grade": "",
+      "vacancy": "",
+      "deadline": "2027-01-17T23:59:00+06:00",
+      "status": "Live",
+      "apply_url": "",
+      "details_url": "https://biddabari.com/job-circular-details/dhaka-south-city-corporation-dscc-job-circular-2026",
       "source_name": "Biddabari",
       "source_url": "https://biddabari.com/job-circular"
     }
