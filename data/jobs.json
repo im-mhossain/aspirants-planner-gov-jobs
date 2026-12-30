@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-30T14:18:50.441938+00:00",
+  "updated_at": "2026-12-30T23:37:54.039368+00:00",
   "source_count": 8,
-  "job_count": 136,
-  "active_job_count": 135,
+  "job_count": 128,
+  "active_job_count": 127,
   "official_notice_count": 2,
   "jobs": [
     {
@@ -1524,22 +1524,6 @@
       "source_url": "https://govtjobs.bd/"
     },
     {
-      "id": "ref-somch",
-      "title": "সিলেট এম এ জি ওসমানী মেডিকেল কলেজ হাসপাতাল নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "title_bn": "সিলেট এম এ জি ওসমানী মেডিকেল কলেজ হাসপাতাল নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "organization": "সিলেট এম এ জি ওসমানী মেডিকেল কলেজ হাসপাতাল নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "organization_bn": "সিলেট এম এ জি ওসমানী মেডিকেল কলেজ হাসপাতাল নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "category": "Government",
-      "grade": "",
-      "vacancy": "262",
-      "deadline": "2026-12-30T23:59:00+06:00",
-      "status": "Live",
-      "apply_url": "",
-      "details_url": "https://govtjobs.bd/somch/",
-      "source_name": "GovtJobs BD",
-      "source_url": "https://govtjobs.bd/"
-    },
-    {
       "id": "ref-bpsc-non-cadre",
       "title": "বিপিএসসি নন-ক্যাডার নিয়োগ বিজ্ঞপ্তি ২০২৬",
       "title_bn": "বিপিএসসি নন-ক্যাডার নিয়োগ বিজ্ঞপ্তি ২০২৬",
@@ -1748,22 +1732,6 @@
       "source_url": "https://teletalkjob.com/"
     },
     {
-      "id": "ref-tax8-dhaka-job-circular",
-      "title": "কর অঞ্চল-৮ ঢাকা ৪৫ পদে নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "title_bn": "কর অঞ্চল-৮ ঢাকা ৪৫ পদে নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "organization": "কর অঞ্চল-৮ ঢাকা ৪৫ পদে নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "organization_bn": "কর অঞ্চল-৮ ঢাকা ৪৫ পদে নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "category": "Government",
-      "grade": "",
-      "vacancy": "",
-      "deadline": "2026-12-30T23:59:00+06:00",
-      "status": "Live",
-      "apply_url": "https://tax8.teletalk.com.bd",
-      "details_url": "https://teletalkjob.com/tax8-dhaka-job-circular/",
-      "source_name": "Teletalk Job",
-      "source_url": "https://teletalkjob.com/"
-    },
-    {
       "id": "ref-mora-job-circular",
       "title": "ধর্ম বিষয়ক মন্ত্রণালয় ১০ পদে নিয়োগ বিজ্ঞপ্তি ২০২৬",
       "title_bn": "ধর্ম বিষয়ক মন্ত্রণালয় ১০ পদে নিয়োগ বিজ্ঞপ্তি ২০২৬",
@@ -1892,22 +1860,6 @@
       "source_url": "https://teletalkjob.com/"
     },
     {
-      "id": "ref-pmgcc-bdpost-job-circular",
-      "title": "পোস্টমাস্টার জেনারেলের কার্যালয় কেন্দ্রীয় সার্কেল নিয়োগ বিজ্ঞপ্তি ২০২৬ (২৯৫+ পদ)",
-      "title_bn": "পোস্টমাস্টার জেনারেলের কার্যালয় কেন্দ্রীয় সার্কেল নিয়োগ বিজ্ঞপ্তি ২০২৬ (২৯৫+ পদ)",
-      "organization": "পোস্টমাস্টার জেনারেলের কার্যালয় কেন্দ্রীয় সার্কেল নিয়োগ বিজ্ঞপ্তি ২০২৬ (২৯৫+ পদ)",
-      "organization_bn": "পোস্টমাস্টার জেনারেলের কার্যালয় কেন্দ্রীয় সার্কেল নিয়োগ বিজ্ঞপ্তি ২০২৬ (২৯৫+ পদ)",
-      "category": "Government",
-      "grade": "",
-      "vacancy": "",
-      "deadline": "2026-12-30T23:59:00+06:00",
-      "status": "Live",
-      "apply_url": "http://pmgcc.teletalk.com.bd/",
-      "details_url": "https://teletalkjob.com/pmgcc-bdpost-job-circular/",
-      "source_name": "Teletalk Job",
-      "source_url": "https://teletalkjob.com/"
-    },
-    {
       "id": "ref-baccp-army-civilian-job-circular",
       "title": "বাংলাদেশ সেনাবাহিনীর বেসামরিক পদে নিয়োগ বিজ্ঞপ্তি ২০২৬, ১৩৬টি পদে আবেদন শুরু",
       "title_bn": "বাংলাদেশ সেনাবাহিনীর বেসামরিক পদে নিয়োগ বিজ্ঞপ্তি ২০২৬, ১৩৬টি পদে আবেদন শুরু",
@@ -1972,54 +1924,6 @@
       "source_url": "https://biddabari.com/job-circular"
     },
     {
-      "id": "ref-health-engineering-department-hed-job-circular-2026",
-      "title": "স্বাস্থ্য প্রকৌশল অধিদপ্তর নিয়োগ বিজ্ঞপ্তি",
-      "title_bn": "স্বাস্থ্য প্রকৌশল অধিদপ্তর নিয়োগ বিজ্ঞপ্তি",
-      "organization": "স্বাস্থ্য প্রকৌশল অধিদপ্তর নিয়োগ বিজ্ঞপ্তি",
-      "organization_bn": "স্বাস্থ্য প্রকৌশল অধিদপ্তর নিয়োগ বিজ্ঞপ্তি",
-      "category": "Government",
-      "grade": "",
-      "vacancy": "",
-      "deadline": "2026-12-31T23:59:00+06:00",
-      "status": "Live",
-      "apply_url": "",
-      "details_url": "https://biddabari.com/job-circular-details/health-engineering-department-hed-job-circular-2026",
-      "source_name": "Biddabari",
-      "source_url": "https://biddabari.com/job-circular"
-    },
-    {
-      "id": "ref-anti-corruption-commission-acc-job-circular-2026",
-      "title": "দুর্নীতি দমন কমিশন নিয়োগ বিজ্ঞপ্তি",
-      "title_bn": "দুর্নীতি দমন কমিশন নিয়োগ বিজ্ঞপ্তি",
-      "organization": "দুর্নীতি দমন কমিশন নিয়োগ বিজ্ঞপ্তি",
-      "organization_bn": "দুর্নীতি দমন কমিশন নিয়োগ বিজ্ঞপ্তি",
-      "category": "Government",
-      "grade": "",
-      "vacancy": "",
-      "deadline": "2026-12-31T23:59:00+06:00",
-      "status": "Live",
-      "apply_url": "",
-      "details_url": "https://biddabari.com/job-circular-details/anti-corruption-commission-acc-job-circular-2026",
-      "source_name": "Biddabari",
-      "source_url": "https://biddabari.com/job-circular"
-    },
-    {
-      "id": "ref-dc-office-rajshahi-job-circular-2026",
-      "title": "জেলা প্রশাসকের কার্যালয়, রাজশাহী নিয়োগ বিজ্ঞপ্তি",
-      "title_bn": "জেলা প্রশাসকের কার্যালয়, রাজশাহী নিয়োগ বিজ্ঞপ্তি",
-      "organization": "জেলা প্রশাসকের কার্যালয়, রাজশাহী নিয়োগ বিজ্ঞপ্তি",
-      "organization_bn": "জেলা প্রশাসকের কার্যালয়, রাজশাহী নিয়োগ বিজ্ঞপ্তি",
-      "category": "Government",
-      "grade": "",
-      "vacancy": "",
-      "deadline": "2026-12-31T23:59:00+06:00",
-      "status": "Live",
-      "apply_url": "",
-      "details_url": "https://biddabari.com/job-circular-details/dc-office-rajshahi-job-circular-2026",
-      "source_name": "Biddabari",
-      "source_url": "https://biddabari.com/job-circular"
-    },
-    {
       "id": "ref-local-government-engineering-department-lged-job-circular-2026",
       "title": "স্থানীয় সরকার প্রকৌশল অধিদপ্তর নিয়োগ বিজ্ঞপ্তি",
       "title_bn": "স্থানীয় সরকার প্রকৌশল অধিদপ্তর নিয়োগ বিজ্ঞপ্তি",
@@ -2032,22 +1936,6 @@
       "status": "Live",
       "apply_url": "",
       "details_url": "https://biddabari.com/job-circular-details/local-government-engineering-department-lged-job-circular-2026",
-      "source_name": "Biddabari",
-      "source_url": "https://biddabari.com/job-circular"
-    },
-    {
-      "id": "ref-dc-office-jessore-job-circular-2026",
-      "title": "জেলা প্রশাসকের কার্যালয়, যশোর জেলা নিয়োগ বিজ্ঞপ্তি",
-      "title_bn": "জেলা প্রশাসকের কার্যালয়, যশোর জেলা নিয়োগ বিজ্ঞপ্তি",
-      "organization": "জেলা প্রশাসকের কার্যালয়, যশোর জেলা নিয়োগ বিজ্ঞপ্তি",
-      "organization_bn": "জেলা প্রশাসকের কার্যালয়, যশোর জেলা নিয়োগ বিজ্ঞপ্তি",
-      "category": "Government",
-      "grade": "",
-      "vacancy": "",
-      "deadline": "2026-12-31T23:59:00+06:00",
-      "status": "Live",
-      "apply_url": "",
-      "details_url": "https://biddabari.com/job-circular-details/dc-office-jessore-job-circular-2026",
       "source_name": "Biddabari",
       "source_url": "https://biddabari.com/job-circular"
     },
@@ -2144,22 +2032,6 @@
       "status": "Live",
       "apply_url": "",
       "details_url": "https://biddabari.com/job-circular-details/directorate-of-july-mass-uprising-djmu-job-circular-2026",
-      "source_name": "Biddabari",
-      "source_url": "https://biddabari.com/job-circular"
-    },
-    {
-      "id": "ref-civil-surgeon-office-jashore-csjashore-job-circular-2026",
-      "title": "সিভিল সার্জনের কার্যালয়,যশোর নিয়োগ বিজ্ঞপ্তি",
-      "title_bn": "সিভিল সার্জনের কার্যালয়,যশোর নিয়োগ বিজ্ঞপ্তি",
-      "organization": "সিভিল সার্জনের কার্যালয়,যশোর নিয়োগ বিজ্ঞপ্তি",
-      "organization_bn": "সিভিল সার্জনের কার্যালয়,যশোর নিয়োগ বিজ্ঞপ্তি",
-      "category": "Government",
-      "grade": "",
-      "vacancy": "",
-      "deadline": "2026-12-31T23:59:00+06:00",
-      "status": "Live",
-      "apply_url": "",
-      "details_url": "https://biddabari.com/job-circular-details/civil-surgeon-office-jashore-csjashore-job-circular-2026",
       "source_name": "Biddabari",
       "source_url": "https://biddabari.com/job-circular"
     },
