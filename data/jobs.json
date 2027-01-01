@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-31T23:33:42.792303+00:00",
+  "updated_at": "2027-01-01T06:48:56.124600+00:00",
   "source_count": 8,
-  "job_count": 117,
-  "active_job_count": 116,
+  "job_count": 120,
+  "active_job_count": 119,
   "official_notice_count": 2,
   "jobs": [
     {
@@ -1194,6 +1194,22 @@
       "source_url": "https://alljobs.teletalk.com.bd/"
     },
     {
+      "id": "ref-army-afns-45th-dssc",
+      "title": "বাংলাদেশ সেনাবাহিনী (মহিলা নার্সিং অফিসার) নিয়োগ বিজ্ঞপ্তি ২০২৭",
+      "title_bn": "বাংলাদেশ সেনাবাহিনী (মহিলা নার্সিং অফিসার) নিয়োগ বিজ্ঞপ্তি ২০২৭",
+      "organization": "বাংলাদেশ সেনাবাহিনী (মহিলা নার্সিং অফিসার) নিয়োগ বিজ্ঞপ্তি ২০২৭",
+      "organization_bn": "বাংলাদেশ সেনাবাহিনী (মহিলা নার্সিং অফিসার) নিয়োগ বিজ্ঞপ্তি ২০২৭",
+      "category": "Government",
+      "grade": "",
+      "vacancy": "",
+      "deadline": "2027-01-30T23:59:00+06:00",
+      "status": "Live",
+      "apply_url": "https://join.army.mil.bd",
+      "details_url": "https://govtjobs.bd/army-afns-45th-dssc/",
+      "source_name": "GovtJobs BD",
+      "source_url": "https://govtjobs.bd/"
+    },
+    {
       "id": "ref-brtc",
       "title": "বিআরটিসি নারী সুপারভাইজার (কন্ডাক্টর) নিয়োগ বিজ্ঞপ্তি ২০২৭",
       "title_bn": "বিআরটিসি নারী সুপারভাইজার (কন্ডাক্টর) নিয়োগ বিজ্ঞপ্তি ২০২৭",
@@ -1290,20 +1306,36 @@
       "source_url": "https://govtjobs.bd/"
     },
     {
-      "id": "ref-bpsc-non-cadre",
-      "title": "বিপিএসসি নন-ক্যাডার নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "title_bn": "বিপিএসসি নন-ক্যাডার নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "organization": "বিপিএসসি নন-ক্যাডার নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "organization_bn": "বিপিএসসি নন-ক্যাডার নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "id": "ref-parjatan-job-circular",
+      "title": "১৩ পদে বাংলাদেশ পর্যটন কর্পোরেশন নিয়োগ বিজ্ঞপ্তি ২০২৭",
+      "title_bn": "১৩ পদে বাংলাদেশ পর্যটন কর্পোরেশন নিয়োগ বিজ্ঞপ্তি ২০২৭",
+      "organization": "১৩ পদে বাংলাদেশ পর্যটন কর্পোরেশন নিয়োগ বিজ্ঞপ্তি ২০২৭",
+      "organization_bn": "১৩ পদে বাংলাদেশ পর্যটন কর্পোরেশন নিয়োগ বিজ্ঞপ্তি ২০২৭",
       "category": "Government",
       "grade": "",
-      "vacancy": "1,017",
-      "deadline": "2027-01-20T23:59:00+06:00",
+      "vacancy": "",
+      "deadline": "2027-01-21T23:59:00+06:00",
       "status": "Live",
-      "apply_url": "http://bpsc.teletalk.com.bd",
-      "details_url": "https://govtjobs.bd/bpsc-non-cadre/",
-      "source_name": "GovtJobs BD",
-      "source_url": "https://govtjobs.bd/"
+      "apply_url": "http://parjatan.teletalk.com.bd/parjatanV22027/",
+      "details_url": "https://teletalkjob.com/parjatan-job-circular/",
+      "source_name": "Teletalk Job",
+      "source_url": "https://teletalkjob.com/"
+    },
+    {
+      "id": "ref-saptahik-chakrir-khobor",
+      "title": "সাপ্তাহিক চাকরির খবর ১ জানুয়ারি ২০২৭",
+      "title_bn": "সাপ্তাহিক চাকরির খবর ১ জানুয়ারি ২০২৭",
+      "organization": "সাপ্তাহিক চাকরির খবর ১ জানুয়ারি ২০২৭",
+      "organization_bn": "সাপ্তাহিক চাকরির খবর ১ জানুয়ারি ২০২৭",
+      "category": "Government",
+      "grade": "",
+      "vacancy": "",
+      "deadline": "2027-01-14T23:59:00+06:00",
+      "status": "Live",
+      "apply_url": "https://career.nbr.gov.bd/",
+      "details_url": "https://teletalkjob.com/saptahik-chakrir-khobor/",
+      "source_name": "Teletalk Job",
+      "source_url": "https://teletalkjob.com/"
     },
     {
       "id": "ref-civil-surgeon-manikganj-job-circular",
@@ -1334,6 +1366,22 @@
       "status": "Live",
       "apply_url": "http://dscc.teletalk.com.bd/dscc15/",
       "details_url": "https://teletalkjob.com/dscc-job-circular/",
+      "source_name": "Teletalk Job",
+      "source_url": "https://teletalkjob.com/"
+    },
+    {
+      "id": "ref-bpsc-non-cadre-job-circular",
+      "title": "৯৮৮ পদে পিএসসি নন-ক্যাডার নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "title_bn": "৯৮৮ পদে পিএসসি নন-ক্যাডার নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "organization": "৯৮৮ পদে পিএসসি নন-ক্যাডার নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "organization_bn": "৯৮৮ পদে পিএসসি নন-ক্যাডার নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "category": "Government",
+      "grade": "",
+      "vacancy": "",
+      "deadline": "2027-01-20T23:59:00+06:00",
+      "status": "Live",
+      "apply_url": "http://bpsc.teletalk.com.bd/",
+      "details_url": "https://teletalkjob.com/bpsc-non-cadre-job-circular/",
       "source_name": "Teletalk Job",
       "source_url": "https://teletalkjob.com/"
     },
